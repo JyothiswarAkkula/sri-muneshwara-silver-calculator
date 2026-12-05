@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#004B3F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Silver Purity Calculator – Sri Muneshwara Silver Works</title>
+<style>
+:root{--brand:#004B3F;--accent:#50C878;--bg:#F0F8FF;--surface:#fff;--text:#13302a;--muted:#4d6660;--line:#cfe2dc;--err:#b3261e;--accent-text:#0b6b45;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a17;--surface:#13261f;--text:#e6f2ee;--muted:#9bb7ae;--line:#244036;--err:#ff8a80;--accent-text:#50C878;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1a17;--surface:#13261f;--text:#e6f2ee;--muted:#9bb7ae;--line:#244036;--err:#ff8a80;--accent-text:#50C878;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+header{background:var(--brand);color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:1.05rem;font-weight:700;letter-spacing:.04em}
+header p{margin:0;font-size:.9rem;color:#bfe9d1}
+main{max-width:960px;margin:0 auto;padding:16px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.mode{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:10px 8px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.mode:hover{border-color:var(--accent)}
+.mode[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.mode small{display:block;font-weight:400;opacity:.85;font-size:.75rem}
+.grid{display:grid;gap:16px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr;align-items:start}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{margin:0 0 4px;font-size:1.05rem;color:var(--brand)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .card h2{color:var(--accent)}}
+:root[data-theme="dark"] .card h2{color:var(--accent)}
+.hint{margin:0 0 14px;color:var(--muted);font-size:.9rem}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:600;margin-bottom:4px;font-size:.95rem}
+.inp{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.inp:focus-within{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.inp.bad{border-color:var(--err)}
+.inp input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:inherit;font-size:1.2rem;padding:12px;outline:none}
+.inp span{padding:0 14px;color:var(--muted);font-weight:600}
+.err{color:var(--err);font-size:.85rem;min-height:1.1em;margin-top:3px}
+.btns{display:flex;gap:10px}
+button.act{flex:1;min-height:48px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;border:1.5px solid var(--brand)}
+.calc{background:var(--brand);color:#fff;flex:2!important}
+.calc:hover{filter:brightness(1.2)}
+.reset{background:transparent;color:var(--text);border-color:var(--line)!important}
+.reset:hover{border-color:var(--accent)!important}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ok{background:var(--accent);color:#06281f;border-radius:8px;padding:8px 12px;font-weight:600;font-size:.9rem;margin-bottom:12px}
+.rows{display:grid;gap:8px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.row b{text-align:right}
+.un{display:flex;gap:4px;padding:0 8px}
+.u{border:1px solid var(--line);background:transparent;color:var(--text);border-radius:8px;padding:6px 12px;font:inherit;font-weight:600;cursor:pointer}
+.u[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.row.add{border-color:var(--accent);border-width:1.5px}
+.row.add b{color:var(--accent-text)}
+.final{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.big{background:var(--brand);color:#fff;border-radius:12px;padding:14px 12px}
+.big small{display:block;color:#bfe9d1}
+.big strong{font-size:1.5rem;line-height:1.2;word-break:break-word}
+.empty{color:var(--muted);text-align:center;padding:28px 8px}
+.wa{width:100%;margin-top:12px;min-height:50px;border-radius:10px;border:0;background:var(--accent);color:#06281f;font:inherit;font-weight:700;cursor:pointer}
+.wa:hover{filter:brightness(.95)}
+.cp{width:100%;margin-top:8px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--text);font:inherit;font-weight:600;cursor:pointer}.cp:hover{border-color:var(--accent)}
+.note{color:var(--muted);font-size:.8rem;margin:6px 0 0;text-align:center}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>SRI MUNESHWARA SILVER WORKS</h1><p>Silver Purity Calculator</p></header>
+<main>
+  <div class="modes" id="modes" role="group" aria-label="Calculation mode"></div>
+  <div class="grid">
+    <section class="card" aria-labelledby="mt">
+      <h2 id="mt"></h2><p class="hint" id="mh"></p>
+      <div id="fields"></div>
+      <div class="btns">
+        <button class="act calc" id="calc" type="button">CALCULATE</button>
+        <button class="act reset" id="reset" type="button">RESET</button>
+      </div>
+    </section>
+    <section class="card" aria-live="polite" aria-labelledby="rt">
+      <h2 id="rt">Result</h2>
+      <div id="out"><div class="empty">Enter the details and press Calculate to see the result.</div></div>
+    </section>
+  </div>
+</main>
+<footer>Sri Muneshwara Silver Works</footer>
+<script>
+(function(){
+"use strict";
+var MODES={
+ 1:{name:"Pure Silver to Target Purity",short:"Pure to target",hint:"Find the pure silver and alloy needed for a required final weight.",fields:[["w","Required Final Weight","g"],["t","Target Purity","%"]]},
+ 2:{name:"Existing Purity to Lower Purity",short:"Lower purity",hint:"Find the alloy (Copper + Zinc) to add to bring purity down.",fields:[["w","Existing Weight","g"],["e","Existing Purity","%"],["t","Target Purity","%"]]},
+ 3:{name:"Existing Purity to Higher Purity",short:"Higher purity",hint:"Find the pure silver to add to bring purity up.",fields:[["w","Existing Weight","g"],["e","Existing Purity","%"],["t","Target Purity","%"]]}
+};
+var mode=1,unit="g",vals={w:"",e:"",t:""},result=null;
+var $=function(id){return document.getElementById(id)};
+
+/* ---- calculation ---- */
+function calc(m,w,e,t){
+ if(m===1){var p=w*t/100;return{ps:p,alloy:w-p,fw:w,fp:t};}
+ if(m===2){var ps=w*e/100,fw=w*e/t;return{ps:ps,alloy:fw-w,fw:fw,fp:t};}
+ var ps3=w*e/100,add=w*(t-e)/(100-t);return{ps:ps3,addPure:add,fw:w+add,fp:t};
+}
+/* ---- validation ---- */
+function num(s){if(s===""||s==null)return NaN;var n=Number(s);return isFinite(n)?n:NaN;}
+function validate(m,v){
+ var er={},w=num(v.w),e=num(v.e),t=num(v.t);
+ var lbl=m===1?"Required final weight":"Existing weight";
+ if(v.w==="")er.w=lbl+" is required.";else if(!(w>0))er.w=lbl+" must be greater than 0.";
+ if(v.t==="")er.t="Target purity is required.";else if(!(t>0&&t<=100))er.t="Target purity must be above 0 and up to 100.";
+ if(m>1){
+  if(v.e==="")er.e="Existing purity is required.";else if(!(e>0&&e<=100))er.e="Existing purity must be above 0 and up to 100.";
+  if(!er.e&&!er.t){
+   if(t===e)er.t="Target purity must be different from existing purity.";
+   else if(m===2&&t>e)er.t="Target purity must be lower than existing purity. Use the Higher Purity mode to increase purity.";
+   else if(m===3){if(e>=100)er.e="Existing purity must be below 100 to increase it.";else if(t<e)er.t="Target purity must be higher than existing purity. Use the Lower Purity mode to reduce purity.";else if(t>=100)er.t="Target purity must be below 100. Pure silver cannot be reached by adding silver to an alloy.";}
+  }
+ }
+ return er;
+}
+/* ---- formatting ---- */
+function kgs(n){return (n/1000).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:3})+" kg";}
+function g(n){return n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+" g ("+kgs(n)+")";}
+function gb(n){return n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})+" g<small>"+kgs(n)+"</small>";}
+function pc(s){return String(Number(s))+"%";}
+function gi(s){var n=Number(s);return String(n)+" g ("+String(Number((n/1000).toPrecision(12)))+" kg)";}
+function pad(n){return n<10?"0"+n:""+n;}
+function stamp(d){
+ var h=d.getHours(),ap=h>=12?"PM":"AM";h=h%12||12;
+ return{date:pad(d.getDate())+"-"+pad(d.getMonth()+1)+"-"+d.getFullYear(),time:pad(h)+":"+pad(d.getMinutes())+" "+ap};
+}
+/* ---- WhatsApp ---- */
+function message(){
+ var r=result,v=r.v,m=r.m,s=stamp(new Date()),L=[],bar="--------------------------------";
+ L.push("SRI MUNESHWARA SILVER WORKS","","SILVER PURITY CALCULATION","","Date: "+s.date,"","Time: "+s.time,"",bar,"","Calculation Mode: "+MODES[m].name,"");
+ if(m===1){L.push("Required Final Weight: "+gi(v.w),"","Target Purity: "+pc(v.t),"","Pure Silver: "+g(r.o.ps),"","Alloy (Copper + Zinc): "+g(r.o.alloy));}
+ else{L.push("Existing Weight: "+gi(v.w),"","Existing Purity: "+pc(v.e),"","Target Purity: "+pc(v.t),"","Existing Pure Silver: "+g(r.o.ps),"");
+  L.push(m===2?"Additional Alloy (Copper + Zinc): "+g(r.o.alloy):"Additional Pure Silver: "+g(r.o.addPure));}
+ L.push("",bar,"","FINAL RESULTS","","Final Weight: "+g(r.o.fw),"","Final Purity: "+pc(v.t),"",bar,"","Calculated using Sri Muneshwara Silver Works Silver Purity Calculator.");
+ return L.join("\n");
+}
+function share(){
+ if(!result)return;
+ var url="https://wa.me/?text="+encodeURIComponent(message());
+ var a=document.createElement("a");
+ a.href=url;a.target="_blank";a.rel="noopener noreferrer";
+ document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+function copyMsg(){
+ var t=message(),n=$("cn");
+ function done(ok){n.textContent=ok?"Message copied. Paste it into WhatsApp.":"Could not copy. Please use Send to WhatsApp.";}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},function(){fb();});}else fb();
+ function fb(){var x=document.createElement("textarea");x.value=t;x.style.position="fixed";x.style.opacity="0";document.body.appendChild(x);x.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}document.body.removeChild(x);done(ok);}
+}
+/* ---- UI ---- */
+function row(l,v,cls){return '<div class="row'+(cls?" "+cls:"")+'"><span>'+l+'</span><b>'+v+'</b></div>';}
+function renderModes(){
+ $("modes").innerHTML=[1,2,3].map(function(k){return '<button type="button" class="mode" data-m="'+k+'" aria-pressed="'+(k===mode)+'">'+(k===1?"Mode 1":k===2?"Mode 2":"Mode 3")+'<small>'+MODES[k].short+'</small></button>';}).join("");
+}
+function unitBtns(){return '<div class="un"><button type="button" class="u" data-u="g" aria-pressed="'+(unit==="g")+'">g</button><button type="button" class="u" data-u="kg" aria-pressed="'+(unit==="kg")+'">kg</button></div>';}
+function renderFields(errs){
+ errs=errs||{};var M=MODES[mode];
+ $("mt").textContent=M.name;$("mh").textContent=M.hint;
+ $("fields").innerHTML=M.fields.map(function(f){
+  return '<div class="field"><label for="f_'+f[0]+'">'+f[1]+'</label><div class="inp'+(errs[f[0]]?" bad":"")+'"><input id="f_'+f[0]+'" data-k="'+f[0]+'" type="text" inputmode="decimal" autocomplete="off" value="'+vals[f[0]]+'" aria-invalid="'+(!!errs[f[0]])+'" aria-describedby="x_'+f[0]+'">'+(f[0]==="w"?unitBtns():'<span>'+f[2]+'</span>')+'</div><div class="err" id="x_'+f[0]+'">'+(errs[f[0]]||"")+'</div></div>';
+ }).join("");
+}
+function renderResult(){
+ if(!result){$("out").innerHTML='<div class="empty">Enter the details and press Calculate to see the result.</div>';return;}
+ var r=result,v=r.v,o=r.o,m=r.m,h='<div class="ok">Calculation complete</div><div class="rows">';
+ if(m===1){h+=row("Required final weight",gi(v.w))+row("Target purity",pc(v.t))+row("Pure silver",g(o.ps),"add")+row("Alloy (Copper + Zzinc)".replace("Zzinc","Zinc"),g(o.alloy),"add");}
+ else{h+=row("Existing weight",gi(v.w))+row("Existing purity",pc(v.e))+row("Target purity",pc(v.t))+row("Existing pure silver",g(o.ps))+(m===2?row("Additional alloy (Copper + Zinc)",g(o.alloy),"add"):row("Additional pure silver",g(o.addPure),"add"));}
+ h+='</div><div class="final"><div class="big"><small>Final weight</small><strong>'+gb(o.fw)+'</strong></div><div class="big"><small>Final purity</small><strong>'+pc(v.t)+'</strong></div></div>';
+ h+='<button class="wa" id="wa" type="button">SEND TO WHATSAPP</button><button class="cp" id="cp" type="button">COPY MESSAGE</button><p class="note" id="cn">Opens WhatsApp in a new tab with the message ready. You press Send there.</p>';
+ $("out").innerHTML=h;
+}
+function run(){
+ var er=validate(mode,vals);renderFields(er);
+ var first=Object.keys(er)[0];
+ if(first){result=null;renderResult();var el=$("f_"+first);if(el)el.focus();return;}
+ var wg=Number((num(vals.w)*(unit==="kg"?1000:1)).toPrecision(12));
+ var o=calc(mode,wg,num(vals.e),num(vals.t));
+ if(!isFinite(o.fw)){result=null;renderResult();return;}
+ result={m:mode,v:{w:String(wg),e:vals.e,t:vals.t},o:o};renderResult();
+}
+document.addEventListener("click",function(ev){
+ var b=ev.target.closest("button");if(!b)return;
+ if(b.classList.contains("mode")){mode=+b.dataset.m;result=null;renderModes();renderFields();renderResult();}
+ else if(b.id==="calc")run();
+ else if(b.id==="reset"){vals={w:"",e:"",t:""};result=null;renderFields();renderResult();}
+ else if(b.id==="wa")share();
+ else if(b.id==="cp")copyMsg();
+ else if(b.classList.contains("u")){var nu=b.dataset.u;if(nu!==unit){var n0=num(vals.w);if(!isNaN(n0))vals.w=String(Number((nu==="kg"?n0/1000:n0*1000).toPrecision(12)));unit=nu;renderFields();}}
+});
+document.addEventListener("input",function(ev){
+ var i=ev.target;if(!i.dataset||!i.dataset.k)return;
+ var c=i.value.replace(/,/g,".").replace(/[^0-9.]/g,""),p=c.indexOf(".");
+ if(p>=0)c=c.slice(0,p+1)+c.slice(p+1).replace(/\./g,"");
+ if(c!==i.value)i.value=c;
+ vals[i.dataset.k]=c;
+});
+document.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&ev.target.dataset&&ev.target.dataset.k)run();});
+renderModes();renderFields();
+})();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+</body>
+</html>
